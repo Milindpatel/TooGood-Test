@@ -1,0 +1,45 @@
+<label class="form-label fw-semibold" for="mention-field">{{ label() }}</label>
+<div class="mention-box rounded p-2">
+  @for (mention of selected(); track mention.id) {
+    <span class="me-1">
+      @if (mention.textBefore) {
+        <span>{{ mention.textBefore }} </span>
+      }
+      <span class="badge text-bg-primary">&#64;{{ mention.name }}</span>
+    </span>
+  }
+  <input
+    #field
+    id="mention-field"
+    class="mention-field"
+    type="text"
+    autocomplete="off"
+    placeholder="Type @ to mention someone"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-controls="mention-list"
+    [attr.aria-expanded]="listOpen()"
+    [attr.aria-activedescendant]="listOpen() ? 'mention-option-' + activeIndex() : null"
+    [value]="text()"
+    (input)="onInput(field.value)"
+    (keydown)="onKeydown($event)"
+  />
+</div>
+
+@if (listOpen()) {
+  <ul id="mention-list" class="list-group mt-1" role="listbox">
+    @for (option of suggestions(); track option.id; let i = $index) {
+      <li
+        [id]="'mention-option-' + i"
+        class="list-group-item list-group-item-action"
+        role="option"
+        [class.active]="i === activeIndex()"
+        [attr.aria-selected]="i === activeIndex()"
+        (mousedown)="$event.preventDefault()"
+        (click)="select(option)"
+      >
+        {{ option.name }}
+      </li>
+    }
+  </ul>
+}

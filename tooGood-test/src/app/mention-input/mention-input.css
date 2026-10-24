@@ -1,0 +1,15 @@
+.mention-box {
+  background-color: #fff;
+  border: 1px solid #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.mention-field {
+  min-width: 12rem;
+  border: none;
+  outline: none;
+}
+
+.list-group-item {
+  cursor: pointer;
+}
